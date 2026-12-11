@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brisa · Mapa y clima</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#112e41;font:16px system-ui,sans-serif}main{width:min(1120px,92%);margin:auto;padding:32px 0}header,form,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}strong{display:flex;align-items:center;gap:10px;font-size:26px;letter-spacing:-1px}form{background:white;border:1px solid #d4dfe4;padding:6px 6px 6px 16px;border-radius:16px;width:min(520px,65%);position:relative;z-index:2}input,button{font:inherit;border:0;color:inherit;background:none}input{min-width:0;flex:1;outline:none}form:focus-within{box-shadow:0 0 0 3px #92d5cd}button{cursor:pointer;padding:11px 18px;border-radius:11px}form>button{background:#10665f;color:white;font-weight:600}button:hover{filter:brightness(1.15)}#list{position:absolute;top:108%;left:0;width:100%;background:white;border-radius:14px;box-shadow:0 14px 38px #102e4130;overflow:hidden}#list>*{display:block;width:100%;text-align:left;padding:13px}#list button:hover,#list button:focus{background:#e4f4f1}h1{font-size:clamp(34px,5vw,52px);letter-spacing:-2px;margin:34px 0 2px;overflow-wrap:anywhere}p{margin:0;color:#566f7d}section{display:grid;grid-template-columns:2fr 3fr;gap:20px;margin:24px 0}article,aside,#week{border-radius:24px;overflow:hidden;background:white;box-shadow:0 5px 20px #183e5009}article{background:linear-gradient(145deg,#163e56,#096d72);color:white;padding:30px;min-height:390px;position:relative}article:before{content:"";position:absolute;width:320px;height:320px;border:1px solid #ffffff16;border-radius:50%;right:-185px;top:-150px;box-shadow:0 0 0 32px #ffffff06,0 0 0 65px #ffffff05;pointer-events:none}small{font-weight:650;letter-spacing:1.6px;font-size:12px}.temp{font-size:clamp(64px,7vw,92px);font-weight:500;letter-spacing:-5px}.symbol{font-size:70px}h2{font-size:21px;margin:0 0 8px}article p{color:#cae4e6}#metrics{border-top:1px solid #ffffff38;padding-top:22px;margin-top:32px;display:flex;gap:15%;color:#cce9ea;font-size:14px}b{display:block;font-size:20px;color:white;margin-top:4px}iframe{display:block;width:100%;border:none;flex:1;min-height:310px;background:#e2e9eb}aside{display:flex;flex-direction:column}aside .row{padding:17px 20px;font-size:14px}a{color:#09655f;font-weight:600;text-decoration:none}a:hover{text-decoration:underline}#week{padding:22px 26px}#days{display:grid;grid-template-columns:repeat(5,1fr);margin-top:20px}#days>div{text-align:center;text-transform:capitalize}#days>div+div{border-left:1px solid #e2eaed}i{display:block;font:34px system-ui;margin:8px}span{color:#647886}footer{font-size:13px;color:#607681;margin:22px 0;flex-wrap:wrap}article button{background:#ffffff20;margin-top:18px}
+@media(max-width:800px){section{grid-template-columns:1fr}header{align-items:stretch;flex-direction:column}form{width:100%}article{min-height:auto;padding:24px}#week{padding:18px}#days{display:block}#days>div{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:left}#days>div+div{border:0;border-top:1px solid #edf1f2}i{text-align:center;font-size:26px}#days>div>div{text-align:right}aside .row{font-size:12px;padding:15px}main{padding-top:20px}}
+.wa{display:flex;align-items:center;justify-content:center;gap:9px;background:#087753;color:white;padding:13px 18px;border-radius:14px;width:fit-content;margin:24px auto;font-size:15px;text-align:center}.wa:hover{background:#065c41;text-decoration:none}
+#env{margin-top:22px;background:white;border-radius:24px;padding:clamp(15px,3vw,28px)}
+#env .row{flex-wrap:wrap}#env p{font-size:14px;line-height:1.6;margin:10px 0}
+#env input,#env select,#refresh{background:#eef5f6;border:1px solid #dce9ea;border-radius:12px;padding:12px;font:inherit;color:#164557}
+#env input{flex:1 1 230px}#env input:focus{outline:2px solid teal}
+#refresh{background:#10665f;color:white}details{border-top:1px solid #e0ebea}
+summary{cursor:pointer;padding:16px 0;font-weight:600;color:#154652}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:10px;padding-bottom:18px}
+.values div{background:#f1f7f7;border-radius:12px;padding:14px;color:#516979;font-size:14px}
+.values strong{font-size:19px;letter-spacing:0;color:#08685f;margin-top:6px}
+.values .empty{font-size:15px;color:#637584;font-weight:500}
+</style>
+<main>
+<header><strong><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="14" fill="#10665f"/><path d="M9 17h14a4 4 0 1 0-4-4M8 22h22M12 27h11a4 4 0 1 1-4 4" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Brisa</strong>
+<form><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 6 6"/></svg><input type="search" aria-label="Buscar ciudad o localidad" placeholder="Buscar ciudad o localidad" autocomplete="off"><button>Buscar</button><div id="list" aria-live="polite"></div></form></header>
+<h1></h1><p id="region"></p>
+<section>
+<article aria-live="polite"></article>
+<aside><iframe title="Mapa interactivo de OpenStreetMap"></iframe><div class="row"><span id="coords"></span><a id="expand" target="_blank" rel="noopener">Ampliar mapa ↗</a></div></aside>
+</section>
+<div id="week" hidden><h2>Pronóstico de 5 días</h2><div id="days"></div></div>
+<div id="env">
+<div class="row"><h2>Indicadores ambientales</h2><label>Hora local <select id="hour" disabled></select></label></div>
+<p id="stamp"></p>
+<div class="row"><input type="search" id="filter" aria-label="Filtrar indicadores" placeholder="Filtrar por indicador, por ejemplo, humedad"><button id="refresh">Actualizar</button></div>
+<p id="status" role="status"></p>
+<div id="groups"></div>
+<p>Estimaciones de modelos de Open-Meteo y CAMS. Los acumulados horarios corresponden a la hora anterior. Las secciones «Hoy» muestran el día completo. La cobertura de polen y de datos marinos depende de la ubicación. Los índices europeo y estadounidense usan escalas distintas.</p>
+</div>
+<a class="wa" href="https://wa.me/56998482883" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.6 17a10 10 0 1 1 3.6 3.7L2 22z"/><path fill="currentColor" stroke="none" d="M8 6.5c-3 1.8-.4 6.1 2.2 8.2s6 3.3 7.3.5l.2-1-3.1-1.6-1.4 1.5q-2.5-1.2-3.5-3.6l1.1-1.3-1.3-3z"/></svg>Contactar al creador por WhatsApp</a>
+<footer> <div>Clima y búsqueda · <a href="https://open-meteo.com/">Open-Meteo</a> / GeoNames</div><a href="https://www.openstreetmap.org/copyright">© Colaboradores de OpenStreetMap</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), input=$('input'), list=$('#list'), card=$('article');
+let timer,query=0,place=0;
+async function request(url){
+ const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
+ if(!response.ok) throw Error(response.status);
+ return response.json();
+}
+const region=p=>[p.admin1,p.country].filter(Boolean).join(', ');
+function closeList(){clearTimeout(timer);query++;list.replaceChildren()}
+function message(t){const el=document.createElement('div');el.textContent=t;list.replaceChildren(el)}
+async function search(submit){
+ closeList();
+ const name=input.value.trim(), id=query;
+ if(name.length<2){if(submit)message('Escribe al menos dos letras.');return}
+ message('Buscando…');
+ try{
+ const {results=[]}=await request('https://geocoding-api.open-meteo.com/v1/search?'+new URLSearchParams({name,count:6,language:'es'}));
+ if(id!==query)return;
+ if(!results.length)return message('Sin coincidencias. Prueba con otra localidad.');
+ if(submit)return selectPlace(results[0]);
+ list.replaceChildren();
+ for(const p of results){
+ const button=document.createElement('button');button.type='button';
+ button.textContent=[p.name,region(p)].filter(Boolean).join(' · ');
+ button.onclick=()=>selectPlace(p);list.append(button);
+ }
+ }catch{if(id===query)message('No se pudo buscar. Revisa tu conexión y vuelve a intentar.')}
+}
+input.oninput=()=>{closeList();timer=setTimeout(()=>search(false),350)};
+$('form').onsubmit=e=>{e.preventDefault();search(true)};
+document.addEventListener('click',e=>{if(!e.target.closest('form'))closeList()});
+$('form').onkeydown=e=>{
+ if(e.key==='Escape'){closeList();input.focus()}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+ e.preventDefault();const buttons=[input,...list.querySelectorAll('button')];
+ buttons[(buttons.indexOf(e.target)+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus()
+ }
+};
+function condition(c,day=true){
+ if(c==null)return ['—','Sin datos'];
+ if(c===0)return day?['☀️','Despejado']:['🌙','Noche despejada'];
+ if(c<3)return [day?'🌤️':'☁️',c===1?'Mayormente despejado':'Parcialmente nublado'];
+ if(c===3)return ['☁️','Nublado'];
+ if(c<=48)return ['🌫️','Niebla'];
+ if(c<=57)return ['🌦️','Llovizna'];
+ if(c<=67)return ['🌧️','Lluvia'];
+ if(c<=77||c===85||c===86)return ['❄️','Nieve'];
+ if(c<=82)return ['🌧️','Chubascos'];
+ return ['⛈️','Tormenta eléctrica'];
+}
+const round=n=>Number.isFinite(n)?Math.round(n):'—';
+const catalog={"Atmósfera y visibilidad": ["forecast", [["temperature_2m", "Temperatura a 2 m"], ["relative_humidity_2m", "Humedad relativa"], ["dew_point_2m", "Punto de rocío"], ["apparent_temperature", "Sensación térmica"], ["pressure_msl", "Presión al nivel del mar"], ["surface_pressure", "Presión en superficie"], ["visibility", "Visibilidad"], ["vapour_pressure_deficit", "Déficit de presión de vapor"], ["is_day", "Día o noche"], ["wet_bulb_temperature_2m", "Temperatura de bulbo húmedo"], ["total_column_integrated_water_vapour", "Vapor de agua en columna"], ["weather_code", "Código meteorológico"]]], "Precipitación y nubes": ["forecast", [["precipitation_probability", "Probabilidad de precipitación"], ["precipitation", "Precipitación total"], ["rain", "Lluvia"], ["showers", "Chubascos"], ["snowfall", "Nevada"], ["snow_depth", "Espesor de nieve"], ["cloud_cover", "Nubosidad total"], ["cloud_cover_low", "Nubes bajas"], ["cloud_cover_mid", "Nubes medias"], ["cloud_cover_high", "Nubes altas"]]], "Viento y temperatura en altura": ["forecast", [["wind_speed_10m", "Velocidad del viento a 10 m"], ["wind_speed_80m", "Velocidad del viento a 80 m"], ["wind_speed_120m", "Velocidad del viento a 120 m"], ["wind_speed_180m", "Velocidad del viento a 180 m"], ["wind_direction_10m", "Dirección del viento a 10 m"], ["wind_direction_80m", "Dirección del viento a 80 m"], ["wind_direction_120m", "Dirección del viento a 120 m"], ["wind_direction_180m", "Dirección del viento a 180 m"], ["wind_gusts_10m", "Ráfagas a 10 m"], ["temperature_80m", "Temperatura a 80 m"], ["temperature_120m", "Temperatura a 120 m"], ["temperature_180m", "Temperatura a 180 m"]]], "Radiación solar y UV": ["forecast", [["uv_index", "Índice UV"], ["uv_index_clear_sky", "Índice UV con cielo despejado"], ["sunshine_duration", "Duración de insolación"], ["shortwave_radiation", "Radiación de onda corta"], ["direct_radiation", "Radiación directa"], ["diffuse_radiation", "Radiación difusa"], ["direct_normal_irradiance", "Irradiancia normal directa"], ["global_tilted_irradiance", "Irradiancia global en plano inclinado"], ["terrestrial_radiation", "Radiación extraterrestre"], ["shortwave_radiation_instant", "Radiación de onda corta · instantánea"], ["direct_radiation_instant", "Radiación directa · instantánea"], ["diffuse_radiation_instant", "Radiación difusa · instantánea"], ["direct_normal_irradiance_instant", "Irradiancia normal directa · instantánea"], ["global_tilted_irradiance_instant", "Irradiancia global en plano inclinado · instantánea"], ["terrestrial_radiation_instant", "Radiación extraterrestre · instantánea"]]], "Suelo y evapotranspiración": ["forecast", [["evapotranspiration", "Evapotranspiración"], ["et0_fao_evapotranspiration", "Evapotranspiración de referencia"], ["soil_temperature_0cm", "Temperatura del suelo a 0 cm"], ["soil_temperature_6cm", "Temperatura del suelo a 6 cm"], ["soil_temperature_18cm", "Temperatura del suelo a 18 cm"], ["soil_temperature_54cm", "Temperatura del suelo a 54 cm"], ["soil_moisture_0_to_1cm", "Humedad del suelo a 0–1 cm"], ["soil_moisture_1_to_3cm", "Humedad del suelo a 1–3 cm"], ["soil_moisture_3_to_9cm", "Humedad del suelo a 3–9 cm"], ["soil_moisture_9_to_27cm", "Humedad del suelo a 9–27 cm"], ["soil_moisture_27_to_81cm", "Humedad del suelo a 27–81 cm"]]], "Estabilidad atmosférica": ["forecast", [["cape", "Energía potencial convectiva (CAPE)"], ["lifted_index", "Índice de elevación"], ["convective_inhibition", "Inhibición convectiva"], ["freezing_level_height", "Altura de la isoterma de 0 °C"], ["boundary_layer_height", "Altura de la capa límite"]]], "Calidad del aire y contaminantes": ["air-quality", [["european_aqi", "ICA europeo"], ["us_aqi", "ICA de EE. UU."], ["pm10", "PM10"], ["pm2_5", "PM2,5"], ["carbon_monoxide", "Monóxido de carbono"], ["carbon_dioxide", "Dióxido de carbono"], ["nitrogen_dioxide", "Dióxido de nitrógeno"], ["sulphur_dioxide", "Dióxido de azufre"], ["ozone", "Ozono"], ["aerosol_optical_depth", "Profundidad óptica de aerosoles"], ["dust", "Polvo"], ["ammonia", "Amoníaco"], ["methane", "Metano"], ["formaldehyde", "Formaldehído"], ["glyoxal", "Glioxal"], ["non_methane_volatile_organic_compounds", "Compuestos orgánicos volátiles sin metano"], ["pm10_wildfires", "PM10 de incendios"], ["peroxyacyl_nitrates", "Nitratos de peroxiacilo"], ["secondary_inorganic_aerosol", "Aerosol inorgánico secundario"], ["residential_elementary_carbon", "Carbono elemental residencial"], ["total_elementary_carbon", "Carbono elemental total"], ["pm2_5_total_organic_matter", "Materia orgánica en PM2,5"], ["sea_salt_aerosol", "Aerosol de sal marina"], ["nitrogen_monoxide", "Monóxido de nitrógeno"]]], "Índices por contaminante y UV de CAMS": ["air-quality", [["european_aqi_pm2_5", "ICA europeo · PM2,5"], ["european_aqi_pm10", "ICA europeo · PM10"], ["european_aqi_nitrogen_dioxide", "ICA europeo · Dióxido de nitrógeno"], ["european_aqi_ozone", "ICA europeo · Ozono"], ["european_aqi_sulphur_dioxide", "ICA europeo · Dióxido de azufre"], ["us_aqi_pm2_5", "ICA de EE. UU. · PM2,5"], ["us_aqi_pm10", "ICA de EE. UU. · PM10"], ["us_aqi_nitrogen_dioxide", "ICA de EE. UU. · Dióxido de nitrógeno"], ["us_aqi_carbon_monoxide", "ICA de EE. UU. · Monóxido de carbono"], ["us_aqi_ozone", "ICA de EE. UU. · Ozono"], ["us_aqi_sulphur_dioxide", "ICA de EE. UU. · Dióxido de azufre"], ["uv_index", "Índice UV"], ["uv_index_clear_sky", "Índice UV con cielo despejado"]]], "Polen": ["air-quality", [["alder_pollen", "Aliso"], ["birch_pollen", "Abedul"], ["grass_pollen", "Gramíneas"], ["mugwort_pollen", "Artemisa"], ["olive_pollen", "Olivo"], ["ragweed_pollen", "Ambrosía"]]], "Mar, corrientes y oleaje": ["marine", [["invert_barometer_height", "Efecto de barómetro inverso"], ["wave_height", "Oleaje · altura"], ["wave_direction", "Oleaje · dirección"], ["wave_period", "Oleaje · período"], ["wave_peak_period", "Oleaje · período pico"], ["wind_wave_height", "Mar de viento · altura"], ["wind_wave_direction", "Mar de viento · dirección"], ["wind_wave_period", "Mar de viento · período"], ["wind_wave_peak_period", "Mar de viento · período pico"], ["swell_wave_height", "Mar de fondo · altura"], ["swell_wave_direction", "Mar de fondo · dirección"], ["swell_wave_period", "Mar de fondo · período"], ["swell_wave_peak_period", "Mar de fondo · período pico"], ["secondary_swell_wave_height", "Mar de fondo secundario · altura"], ["secondary_swell_wave_period", "Mar de fondo secundario · período"], ["secondary_swell_wave_direction", "Mar de fondo secundario · dirección"], ["tertiary_swell_wave_height", "Mar de fondo terciario · altura"], ["tertiary_swell_wave_period", "Mar de fondo terciario · período"], ["tertiary_swell_wave_direction", "Mar de fondo terciario · dirección"], ["sea_level_height_msl", "Nivel del mar respecto a la media"], ["sea_surface_temperature", "Temperatura superficial del mar"], ["ocean_current_velocity", "Velocidad de la corriente"], ["ocean_current_direction", "Dirección de la corriente"]]], "Hoy · Sol y Luna": ["daily", [["sunrise", "Amanecer"], ["sunset", "Atardecer"], ["daylight_duration", "Duración del día"], ["sunshine_duration", "Duración de insolación"], ["moonrise", "Salida de la Luna"], ["moonset", "Puesta de la Luna"], ["moon_phase", "Fase lunar"]]], "Hoy · Resumen meteorológico": ["daily", [["weather_code", "Código meteorológico"], ["temperature_2m_max", "Temperatura a 2 m · máx."], ["temperature_2m_min", "Temperatura a 2 m · mín."], ["apparent_temperature_max", "Sensación térmica · máx."], ["apparent_temperature_min", "Sensación térmica · mín."], ["uv_index_max", "Índice UV · máx."], ["uv_index_clear_sky_max", "Índice UV con cielo despejado · máx."], ["rain_sum", "Lluvia · total"], ["showers_sum", "Chubascos · total"], ["snowfall_sum", "Nevada · total"], ["precipitation_sum", "Precipitación total · total"], ["precipitation_hours", "Horas con precipitación"], ["precipitation_probability_max", "Probabilidad de precipitación · máx."], ["wind_speed_10m_max", "Velocidad del viento a 10 m · máx."], ["wind_gusts_10m_max", "Ráfagas a 10 m · máx."], ["wind_direction_10m_dominant", "Dirección del viento a 10 m · dominante"], ["shortwave_radiation_sum", "Radiación de onda corta · total"], ["et0_fao_evapotranspiration", "Evapotranspiración de referencia"]]], "Hoy · Estadísticas adicionales": ["daily", [["temperature_2m_mean", "Temperatura a 2 m · promedio"], ["apparent_temperature_mean", "Sensación térmica · promedio"], ["cape_mean", "Energía potencial convectiva (CAPE) · promedio"], ["cape_max", "Energía potencial convectiva (CAPE) · máx."], ["cape_min", "Energía potencial convectiva (CAPE) · mín."], ["cloud_cover_mean", "Nubosidad total · promedio"], ["cloud_cover_max", "Nubosidad total · máx."], ["cloud_cover_min", "Nubosidad total · mín."], ["dew_point_2m_mean", "Punto de rocío · promedio"], ["dew_point_2m_max", "Punto de rocío · máx."], ["dew_point_2m_min", "Punto de rocío · mín."], ["et0_fao_evapotranspiration_sum", "Evapotranspiración de referencia · total"], ["growing_degree_days_base_0_limit_50", "Grados día de crecimiento (0–50 °C)"], ["leaf_wetness_probability_mean", "Probabilidad de humedad foliar · promedio"], ["precipitation_probability_mean", "Probabilidad de precipitación · promedio"], ["precipitation_probability_min", "Probabilidad de precipitación · mín."], ["relative_humidity_2m_mean", "Humedad relativa · promedio"], ["relative_humidity_2m_max", "Humedad relativa · máx."], ["relative_humidity_2m_min", "Humedad relativa · mín."], ["snowfall_water_equivalent_sum", "Equivalente en agua de la nieve · total"], ["pressure_msl_mean", "Presión al nivel del mar · promedio"], ["pressure_msl_max", "Presión al nivel del mar · máx."], ["pressure_msl_min", "Presión al nivel del mar · mín."], ["surface_pressure_mean", "Presión en superficie · promedio"], ["surface_pressure_max", "Presión en superficie · máx."], ["surface_pressure_min", "Presión en superficie · mín."], ["updraft_max", "Corriente ascendente · máx."], ["visibility_mean", "Visibilidad · promedio"], ["visibility_min", "Visibilidad · mín."], ["visibility_max", "Visibilidad · máx."], ["wind_gusts_10m_mean", "Ráfagas a 10 m · promedio"], ["wind_speed_10m_mean", "Velocidad del viento a 10 m · promedio"], ["wind_gusts_10m_min", "Ráfagas a 10 m · mín."], ["wind_speed_10m_min", "Velocidad del viento a 10 m · mín."], ["wet_bulb_temperature_2m_mean", "Temperatura de bulbo húmedo · promedio"], ["wet_bulb_temperature_2m_max", "Temperatura de bulbo húmedo · máx."], ["wet_bulb_temperature_2m_min", "Temperatura de bulbo húmedo · mín."], ["vapour_pressure_deficit_max", "Déficit de presión de vapor · máx."]]]};
+const sources={
+ forecast:'https://api.open-meteo.com/v1/forecast',
+ daily:'https://api.open-meteo.com/v1/forecast',
+ 'air-quality':'https://air-quality-api.open-meteo.com/v1/air-quality',
+ marine:'https://marine-api.open-meteo.com/v1/marine'
+};
+const hour=$('#hour'), filterBox=$('#filter');
+const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.,]/g,'');
+const fmt=new Intl.NumberFormat('es-CL',{maximumFractionDigits:4});
+function display(k,v,u){
+ if(v==null)return 'Sin datos';
+ if(k==='is_day')return v?'Día':'Noche';
+ if(u==='iso8601')return v.slice(11,16);
+ if(u==='s'&&k.includes('duration')){let n=Math.round(v/60);return Math.floor(n/60)+' h '+n%60+' min'}
+ if(u==='fraction'||u==='undefined'||!u)u='';
+ return fmt.format(v)+' '+(u==='grains/m³'?'granos/m³':u);
+}
+let sequence=0;
+function environment(p){
+ const ticket=++sequence, results={}, expanded=new Set(['Atmósfera y visibilidad']);
+ hour.disabled=true;hour.replaceChildren();$('#stamp').textContent='';
+ $('#refresh').onclick=()=>environment(p);
+ function draw(){
+  let hits=0,available=0;
+  const q=clean(filterBox.value.trim());
+  $('#groups').replaceChildren();
+  for(const [title,[src,fields]] of Object.entries(catalog)){
+   const daily=src==='daily',kind=daily?'daily':'hourly', response=results[src],data=response?.[kind];
+   const idx=daily?0:data?.time.indexOf(hour.value);
+   const group=document.createElement('details'),summary=document.createElement('summary'),grid=document.createElement('div');
+   grid.className='values';group.append(summary,grid);
+   let n=0;
+   for(const [k,name] of fields){
+    if(!clean(title+' '+name+' '+k).includes(q))continue;
+    const v=data?.[k]?.[idx];
+    if(v!=null){available++;n++}
+    hits++;
+    const cell=document.createElement('div'),value=document.createElement('strong');
+    cell.textContent=name;cell.title=k;
+    value.textContent=response===undefined?'Cargando…':response===null?'Error de conexión':display(k,v,response[kind+'_units'][k]);
+    if(v==null)value.className='empty';
+    cell.append(value);grid.append(cell);
+   }
+   if(!grid.childElementCount)continue;
+   summary.textContent=title+' · '+(response===undefined?'…':response===null?'Reintentar con Actualizar':n+' de '+grid.childElementCount);
+   group.open=!!q||expanded.has(title);
+   group.ontoggle=()=>{if(!q&&group.isConnected)group.open?expanded.add(title):expanded.delete(title)};
+   $('#groups').append(group);
+  }
+  $('#status').textContent=hits?available+' de '+hits+' indicadores con datos'+(Object.keys(results).length<4?' · Consultando fuentes…':''):'No hay indicadores que coincidan.';
+ }
+ hour.onchange=filterBox.oninput=draw;draw();
+ for(const [src,url] of Object.entries(sources)){
+  const kind=src==='daily'?'daily':'hourly';
+  const names=Object.values(catalog).filter(([s])=>s===src).flatMap(([,fields])=>fields.map(([k])=>k));
+  const params=new URLSearchParams({latitude:p.latitude,longitude:p.longitude,timezone:'auto',forecast_days:1,[kind]:names.join(',')});
+  request(url+'?'+params).then(r=>{
+   if(ticket!==sequence)return;
+   if(!r[kind]?.time)throw Error();
+   results[src]=r;
+   $('#stamp').textContent=r[kind].time[0].slice(0,10).split('-').reverse().join('/')+' · '+r.timezone;
+   if(kind==='hourly'&&hour.disabled){
+    const times=r.hourly.time;
+    const now=new Date(Date.now()+r.utc_offset_seconds*1000).toISOString().slice(0,13);
+    for(const t of times)hour.add(new Option(t.slice(11,16),t));
+    hour.value=times.find(t=>t.startsWith(now))||times[0];hour.disabled=false;
+   }
+   draw();
+  }).catch(()=>{if(ticket===sequence){results[src]=null;draw()}});
+ }
+}
+
+async function selectPlace(p){
+ environment(p);
+ const id=++place;
+ closeList();input.value='';input.blur();
+ $('h1').textContent=p.name;$('#region').textContent=region(p);
+ const {latitude:y,longitude:x}=p;
+ $('#coords').textContent=y.toFixed(4)+'°, '+x.toFixed(4)+'°';
+ $('#expand').href='https://www.openstreetmap.org/?mlat='+y+'&mlon='+x+'#map=13/'+y+'/'+x;
+ $('iframe').src='https://www.openstreetmap.org/export/embed.html?'+new URLSearchParams({bbox:[x-.055,y-.035,x+.055,y+.035].join(','),layer:'mapnik',marker:y+','+x});
+ card.textContent='Consultando el clima…';$('#week').hidden=true;
+ try{
+ const {current:c,daily:d}=await request('https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:y,longitude:x,current:'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day',daily:'weather_code,temperature_2m_max,temperature_2m_min',timezone:'auto',forecast_days:5}));
+ if(id!==place)return;
+ const [icon,label]=condition(c.weather_code,c.is_day);
+ card.innerHTML='<div class="row"><small>CLIMA ACTUAL</small><p id="time"></p></div><div class="row" style="margin-top:22px"><div class="temp">'+round(c.temperature_2m)+'°C</div><div class="symbol">'+icon+'</div></div><h2>'+label+'</h2><p>Sensación térmica de '+round(c.apparent_temperature)+' °C</p><div id="metrics"><div>Humedad<b>'+round(c.relative_humidity_2m)+' %</b></div><div>Viento<b>'+round(c.wind_speed_10m)+' km/h</b></div></div>';
+ $('#time').textContent=c.time.slice(11,16)+' local';
+ $('#days').innerHTML=d.time.map((t,i)=>{
+ const day=i?new Date(t+'T12:00:00').toLocaleDateString('es-CL',{weekday:'long'}):'Hoy';
+ const [icon,label]=condition(d.weather_code[i]);
+ return '<div>'+day+'<i title="'+label+'" aria-label="'+label+'">'+icon+'</i><div>'+round(d.temperature_2m_max[i])+'° &nbsp;<span>'+round(d.temperature_2m_min[i])+'°</span></div></div>'
+ }).join('');$('#week').hidden=false;
+ }catch{if(id===place){card.innerHTML='<h2>No se pudo cargar el clima</h2><p>Comprueba tu conexión a internet.</p><button>Reintentar</button>';card.querySelector('button').onclick=()=>selectPlace(p)}}
+}
+selectPlace({name:'Talca',admin1:'Región del Maule',country:'Chile',latitude:-35.4264,longitude:-71.6554});
+</script>
+</html>
